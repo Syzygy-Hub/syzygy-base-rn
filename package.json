@@ -1,6 +1,6 @@
 {
   "name": "SyzygyBase",
-  "version": "3.0.0",
+  "version": "3.5.0",
   "author": "Ayush Kumar Sethi (https://github.com/aks5686)",
   "private": true,
   "scripts": {
@@ -11,33 +11,29 @@
     "lint": "eslint .",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "postinstall": "patch-package && node scripts/fix-simulator.js"
+    "postinstall": "patch-package"
   },
   "dependencies": {
-    "@react-native/new-app-screen": "^0.84.1",
     "@react-navigation/native": "^7.3.14",
     "@react-navigation/stack": "^7.10.17",
-    "axios": "^1.18.1",
     "react": "19.2.3",
     "react-native": "^0.87.1",
     "react-native-gesture-handler": "3.3.0",
     "react-native-keychain": "^9.2.3",
     "react-native-safe-area-context": "5.10.1",
     "react-native-screens": "4.28.0",
-    "syzygy-ai-rn": "^3.0.0",
-    "syzygy-core-rn": "^3.0.0",
-    "syzygy-foundation-rn": "^3.0.0",
-    "syzygy-services-rn": "^3.0.0",
-    "syzygy-ui-rn": "^3.0.0",
-    "zustand": "^5.0.14"
+    "syzygy-core-rn": "3.5.0",
+    "syzygy-foundation-rn": "3.5.0",
+    "syzygy-services-rn": "3.5.0",
+    "syzygy-ui-rn": "3.5.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.25.0",
-    "@react-native-community/cli": "^13.5.1",
-    "@react-native-community/cli-platform-android": "20.1.0",
-    "@react-native-community/cli-platform-ios": "^15.0.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
     "@react-native/babel-preset": "0.87.1",
     "@react-native/eslint-config": "0.87.1",
     "@react-native/jest-preset": "0.87.1",

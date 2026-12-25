@@ -15,3 +15,34 @@ jobs:
       node_version: '22'
       eslint_config: '.eslintrc.json'
       coverage: false
+
+  setup-script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rename a copy of the template
+        run: |
+          set -euo pipefail
+          cp -R . "$RUNNER_TEMP/copy"
+          cd "$RUNNER_TEMP/copy"
+          ./setup.sh --name "My App" --id com.example.myapp
+          if ./setup.sh --name "Other" --id com.example.other; then
+            echo "::error::a second run of setup.sh was accepted"
+            exit 1
+          fi
+
+      - name: Check that no old names remain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/copy"
+          OLD='syzygybase|com\.aks\.|java/com/aks|com\.syzygyhub\.base|com/syzygyhub/base'
+          if grep -rniE "$OLD" . --exclude-dir=.git --exclude-dir=.github --exclude=setup.sh --exclude=README.md --exclude=CHANGELOG.md; then
+            echo "::error::old names remain in the files above"
+            exit 1
+          fi
+          if find . -not -path './.git/*' | grep -iE "$OLD"; then
+            echo "::error::old names remain in the paths above"
+            exit 1
+          fi

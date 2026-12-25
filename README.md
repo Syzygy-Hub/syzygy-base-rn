@@ -1,4 +1,4 @@
-[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-base-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-base-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.0.0-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-base-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![React Native](https://img.shields.io/badge/React%20Native-TypeScript-7F77DD?style=flat)](https://reactnative.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-1D9E75?logo=typescript&logoColor=white&style=flat)](https://typescriptlang.org) [![CI](https://img.shields.io/github/actions/workflow/status/Syzygy-Hub/syzygy-base-rn/ci.yml?label=ci&style=flat)](https://github.com/Syzygy-Hub/syzygy-base-rn/actions/workflows/ci.yml) [![Version](https://img.shields.io/badge/version-3.5.0-D85A30?style=flat)](https://github.com/Syzygy-Hub/syzygy-base-rn/releases) [![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Syzygy-Hub/.github/main/brand/assets/banners/syzygy-banner-dark-1200.png">
@@ -7,115 +7,88 @@
 
 # syzygy-base-rn
 
-A template React Native app (TypeScript) that wires all 5 Syzygy layers via the Core DI Container.
+# syzygy-base-rn
 
-## About
-
-syzygy-base-rn is a cross-platform iOS and Android React Native template written in TypeScript. It pre-wires all five Syzygy layers — Foundation, Core, Services, AI, and UI — through the Core DI Container so teams can clone the repo, run `setup.sh` to rename the project, and immediately start building features on top of a fully configured stack.
-
-## Platforms
-
-| Platform | Min Version | Package Manager | Status |
-|----------|-------------|-----------------|--------|
-| iOS | 16.0+ | npm / React Native | ✅ Supported |
-| Android | 8.0+ | npm / React Native | ✅ Supported |
+React Native (TypeScript) app template for iOS and Android, built on the Syzygy Foundation, Core, Services and UI libraries: login, home and settings screens, dependency injection, secure session storage and release setup.
 
 ## Requirements
 
-- Node.js 20+
-- React Native 0.76+
-- iOS 16.0+ / Android 8.0+
-- Xcode 16+ (iOS builds)
-- Android Studio (Android builds)
+- iOS 15.1+, Android 7.0+ (API 24)
+- Node.js 22.11+
+- Xcode and Ruby with Bundler (iOS), Android Studio with JDK 17+ (Android)
 
-## Installation
+## Getting started
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/Syzygy-Hub/syzygy-base-rn.git
-   ```
-2. Rename the project (PascalCase, no spaces):
-   ```sh
-   ./setup.sh YourAppName com.your.bundle
-   ```
-3. Install dependencies:
-   ```sh
-   npm install
-   ```
-4. Install iOS pods:
-   ```sh
-   cd ios && pod install
-   ```
-5. Run the app:
-   ```sh
-   npm run ios      # iOS Simulator
-   npm run android  # Android Emulator
-   ```
+```sh
+git clone https://github.com/Syzygy-Hub/syzygy-base-rn.git
+cd syzygy-base-rn
+./setup.sh --name "My App" --id com.example.myapp
+npm run ios       # installs packages, gems and pods, then runs
+npm run android
+```
 
-## Architecture
+`setup.sh` changes the display name and the bundle/application id, and renames the iOS project and Android package folders. The name may use letters, digits and spaces; the id uses lowercase letters and digits. It works once, on a fresh copy.
 
-The app depends on all five Syzygy layers via npm:
+### Demo login
 
-| Layer | Package | Version |
-|-------|---------|---------|
-| Foundation | `@syzygy-hub/foundation-rn` | 3.0.0 |
-| Core | `@syzygy-hub/core-rn` | 3.0.0 |
-| Services | `@syzygy-hub/services-rn` | 3.0.0 |
-| AI | `@syzygy-hub/ai-rn` | 3.0.0 |
-| UI | `@syzygy-hub/ui-rn` | 3.0.0 |
+A debug build with no API base URL runs in **demo mode**. Sign in with `demo@syzygy.dev` / `demo1234`. The fake server is not part of release bundles.
 
-DI wiring lives in `src/di/`. Entry point is `index.js` → `App.tsx`. Navigation is handled by React Navigation in `src/navigation/`.
+## Connect your server
 
-## Contents
+Set the URLs in [`src/config/environment.ts`](src/config/environment.ts): `development` is used by debug builds, `production` by release builds. Use https: release builds accept nothing else, and tokens are only added to https requests. A release build without a URL refuses login with "API base URL not configured".
 
-The `src/` directory contains nine folders:
+| Request | Body | Response |
+|---------|------|----------|
+| `POST {base}/auth/login` | JSON `{"email", "password"}` | `{"access_token", "refresh_token", "expires_in"}`; 400, 401 or 403 for wrong credentials |
+| `POST {base}/auth/refresh` | form `grant_type=refresh_token&refresh_token=…` | same shape; 400 or 401 ends the session |
+| `POST {base}/auth/logout` | none, `Authorization: Bearer <access token>` | ignored; local logout always succeeds |
 
-| Folder | Purpose |
-|--------|---------|
-| `core` | App-level core utilities and constants |
-| `designSystem` | Local design tokens extending Syzygy UI |
-| `di` | DI container setup and module registrations |
-| `features` | Feature modules (screens, view-models, repositories) |
-| `navigation` | React Navigation stack and tab configuration |
-| `network` | Network client configuration and interceptors |
-| `storage` | Storage provider setup |
-| `theme` | Theme overrides and SyzygyThemeProvider wiring |
-| `utils` | Shared utility helpers |
+For your own API calls, resolve `DI_KEYS.apiClient`: it adds the token, refreshes it and returns to the login screen if the refresh is rejected.
 
-## Usage
+```ts
+import { createNetworkRequest } from 'syzygy-foundation-rn';
+import type { AuthenticatedNetworkClient } from 'syzygy-services-rn';
 
-### Resolving a DI dependency
-
-```typescript
 import { AppContainer, DI_KEYS } from './src/di/AppModule';
 
-const logger = AppContainer.resolve(DI_KEYS.logger);
+const api = AppContainer.resolve<AuthenticatedNetworkClient>(DI_KEYS.apiClient);
+await api.execute(
+  createNetworkRequest({ url: 'https://api.example.com/me', method: 'GET', headers: {} }),
+);
 ```
 
-### Wrapping with SyzygyThemeProvider
+## Folders
 
-```tsx
-import { SyzygyThemeProvider } from '@syzygy-hub/ui-rn';
+| Path | Contents |
+|------|----------|
+| `src/config` | API base URLs and server mode |
+| `src/crash` | Crash reporting hook (no vendor) |
+| `src/di` | Dependency registration and startup |
+| `src/features` | `auth`, `home`, `settings` |
+| `src/navigation` | Navigator driven by the auth state |
+| `src/__tests__` | Tests |
+| `android`, `ios` | Native projects |
+| `patches` | `patch-package` fix for `react-native-keychain` |
 
-export default function App() {
-  return (
-    <SyzygyThemeProvider>
-      {/* your navigation and screens */}
-    </SyzygyThemeProvider>
-  );
-}
+## Release
+
+- **Android:** R8 is on; keep rules are in `android/app/proguard-rules.pro`. The release build is unsigned until you set `UPLOAD_STORE_FILE`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` and `UPLOAD_KEY_PASSWORD` in `~/.gradle/gradle.properties`. Never commit a key or password.
+- **iOS:** select your development team in Xcode (none is set).
+- **Icons:** replace the placeholders in `ios/SyzygyBase/Images.xcassets` and `android/app/src/main/res/mipmap-*`.
+- **Crashes:** implement `CrashReporter` and register it instead of `NoopCrashReporter`.
+- Release builds write no logs.
+
+## Checks
+
+```sh
+npm run typecheck
+npm run lint
+npm test
 ```
 
-## Contributing
+## Libraries
 
-1. Fork the repository and create a feature branch.
-2. Make changes following the existing code style (ESLint + Prettier are configured).
-3. Ensure `npm run lint`, `npm run typecheck`, and `npm test` all pass.
-4. Open a pull request against `main`.
-
-## Releases
-
-Releases follow semantic versioning. See [CHANGELOG.md](CHANGELOG.md) for the full history. The current release is [v3.0.0](https://github.com/Syzygy-Hub/syzygy-base-rn/releases/tag/v3.0.0).
+[Foundation](https://github.com/Syzygy-Hub/syzygy-foundation-rn), [Core](https://github.com/Syzygy-Hub/syzygy-core-rn), [Services](https://github.com/Syzygy-Hub/syzygy-services-rn) and [UI](https://github.com/Syzygy-Hub/syzygy-ui-rn), all at 3.5.0. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
