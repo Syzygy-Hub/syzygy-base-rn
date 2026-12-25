@@ -119,4 +119,4 @@ Releases follow semantic versioning. See [CHANGELOG.md](CHANGELOG.md) for the fu
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Copyright (c) 2026 [Ayush Kumar Sethi](https://github.com/aks5686).

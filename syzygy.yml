@@ -1,4 +1,9 @@
-layer: base
+name: syzygy-base-rn
+type: base
+platform: rn
+language: typescript
+package_manager: npm
+license: MIT
 version: 3.0.0
 syzygy_foundation: "3.0.0"
 contracts:
