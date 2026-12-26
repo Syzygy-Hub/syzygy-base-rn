@@ -7,8 +7,6 @@
 
 # syzygy-base-rn
 
-# syzygy-base-rn
-
 React Native (TypeScript) app template for iOS and Android, built on the Syzygy Foundation, Core, Services and UI libraries: login, home and settings screens, dependency injection, secure session storage and release setup.
 
 ## Requirements
