@@ -1,44 +1,23 @@
 import React from 'react';
+import { Text } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 
 import App from '../../App';
+import { displayName } from '../../app.json';
+import { AppContainer } from '../di/AppModule';
 
-// Real time: long enough for the restore and the screen transition.
-const settle = (): Promise<void> =>
-  act(() => new Promise<void>((resolve) => setTimeout(resolve, 600)));
+afterEach(() => AppContainer.resetRegistrations());
 
-it('goes from login to home and back with the demo account', async () => {
+it('launches to a start screen showing only the app name, sending nothing', async () => {
+  const fetchSpy = jest.spyOn(globalThis, 'fetch');
   let app!: ReactTestRenderer.ReactTestRenderer;
   await act(async () => {
     app = ReactTestRenderer.create(<App />);
   });
-  await settle();
-  const shown = (): string => JSON.stringify(app.toJSON());
-  const press = async (title: string): Promise<void> => {
-    const [button] = app.root.findAll((node) => node.props.title === title && node.props.onPress);
-    await act(async () => {
-      await button.props.onPress();
-    });
-    await settle();
-  };
-  const type = (label: string, value: string): void => {
-    const [input] = app.root.findAll(
-      (node) => node.props.label === label && node.props.onChangeText,
-    );
-    act(() => input.props.onChangeText(value));
-  };
+  await act(() => new Promise<void>((resolve) => setTimeout(resolve, 100)));
 
-  expect(shown()).toContain('Demo mode');
-  type('Email', 'demo@syzygy.dev');
-  type('Password', 'wrong-password');
-  await press('Sign in');
-  expect(shown()).toContain('Wrong email or password.');
-
-  type('Password', 'demo1234');
-  await press('Sign in');
-  expect(shown()).toContain('You are signed in.');
-
-  await press('Sign out');
-  expect(shown()).toContain('Demo mode');
+  expect(app.root.findAllByType(Text).map((node) => node.props.children)).toEqual([displayName]);
+  expect(app.root.findAll((node) => typeof node.props.onPress === 'function')).toHaveLength(0);
+  expect(fetchSpy).not.toHaveBeenCalled();
   act(() => app.unmount());
-}, 30000);
+});

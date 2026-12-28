@@ -17,8 +17,11 @@ function App(): React.JSX.Element {
 
   useEffect(() => {
     const started = bootstrap();
-    installCrashHook(AppContainer.resolve<CrashReporter>(DI_KEYS.crashReporter));
-    started.then(() => setReady(true));
+    const crashReporter = AppContainer.resolve<CrashReporter>(DI_KEYS.crashReporter);
+    installCrashHook(crashReporter);
+    started
+      .catch((error: Error) => crashReporter.recordError(error))
+      .then(() => setReady(true));
   }, []);
 
   return (

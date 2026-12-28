@@ -15,6 +15,9 @@ jobs:
       node_version: '22'
       eslint_config: '.eslintrc.json'
       coverage: false
+      native_smoke_android: true
+      native_smoke_ios: true
+      native_ios_scheme: SyzygyBase
 
   setup-script:
     runs-on: ubuntu-26.04

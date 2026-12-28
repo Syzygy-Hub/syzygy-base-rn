@@ -1,6 +1,6 @@
 {
   "name": "SyzygyBase",
-  "version": "3.5.0",
+  "version": "3.5.7",
   "author": "Ayush Kumar Sethi (https://github.com/aks5686)",
   "private": true,
   "scripts": {
@@ -22,6 +22,7 @@
     "react-native-keychain": "^9.2.3",
     "react-native-safe-area-context": "5.10.1",
     "react-native-screens": "4.28.0",
+    "syzygy-ai-rn": "3.5.0",
     "syzygy-core-rn": "3.5.0",
     "syzygy-foundation-rn": "3.5.0",
     "syzygy-services-rn": "3.5.0",

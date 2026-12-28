@@ -41,8 +41,8 @@ TARGET="${NAME// /}"
 case "$(echo "$TARGET" | tr '[:upper:]' '[:lower:]')" in
   *syzygybase* | react | pods) fail "--name '$NAME' is reserved." ;;
 esac
-case "$ID." in
-  "$OLD_ID".* | com.aks.*) fail "--id '$ID' is reserved." ;;
+case ".$ID." in
+  ".$OLD_ID".* | .com.aks.* | *.syzygy.* | *.syzygyhub.*) fail "--id '$ID' is reserved." ;;
 esac
 
 cd "$(dirname "${BASH_SOURCE[0]}")"

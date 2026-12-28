@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [3.5.7] - 2026-12-28
+
+### Changed (breaking)
+- The template is now a skeleton: it launches to a blank start screen with the app's name
+- Needs the Syzygy libraries at 3.5.7; the pins stay at 3.5.0 until 3.5.7 is published
+- `DI_KEYS.serverConfig` and `authService` are replaced by `apiBaseUrl` and `authProvider`
+- `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package
+
+### Added
+- AI: `FakeLLMProvider` and in-memory memory
+- Storage, secure storage, online/offline and analytics registrations
+- README guide to the structure and to adding a first feature
+- CI builds the native Android and iOS apps
+
+### Removed
+- Login, home and settings screens, `AuthService`, demo mode and their tests
+
 ## [3.5.0] - 2026-12-26
 
 ### Added

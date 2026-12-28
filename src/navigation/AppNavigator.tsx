@@ -1,26 +1,19 @@
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import React, { useSyncExternalStore } from 'react';
+import React from 'react';
 import { useColorScheme } from 'react-native';
 import { useSyzygyTheme } from 'syzygy-ui-rn';
 
-import { getAuthService } from '../di/AppModule';
-import { LoginScreen } from '../features/auth/presentation/LoginScreen';
-import { HomeScreen } from '../features/home/presentation/HomeScreen';
-import { SettingsScreen } from '../features/settings/SettingsScreen';
+import { StartScreen } from './StartScreen';
 
 export type RootStackParamList = {
-  Login: undefined;
-  Home: undefined;
-  Settings: undefined;
+  Start: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
 
-/** Shows the screens that match the auth state; no screen navigates on login or logout. */
+/** The navigation shell, themed from the UI library. Add your screens here. */
 function AppNavigator(): React.JSX.Element {
-  const auth = getAuthService();
-  const status = useSyncExternalStore(auth.subscribe, auth.getStatus);
   const isDark = useColorScheme() === 'dark';
   const { colors } = useSyzygyTheme().theme;
   const base = isDark ? DarkTheme : DefaultTheme;
@@ -40,14 +33,7 @@ function AppNavigator(): React.JSX.Element {
       }}
     >
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {status === 'signedIn' ? (
-          <>
-            <Stack.Screen name="Home" component={HomeScreen} />
-            <Stack.Screen name="Settings" component={SettingsScreen} />
-          </>
-        ) : (
-          <Stack.Screen name="Login" component={LoginScreen} />
-        )}
+        <Stack.Screen name="Start" component={StartScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
