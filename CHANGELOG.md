@@ -14,6 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `DI_KEYS.serverConfig` and `authService` are replaced by `apiBaseUrl` and `authProvider`
 - `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package, and names that are a Syzygy package's; the name may be 40 characters long
 
+### Changed
+- Android builds use NDK 28.2.13676358
+
 ### Added
 - AI: `FakeLLMProvider` and in-memory memory
 - Storage, secure storage, online/offline and analytics registrations
