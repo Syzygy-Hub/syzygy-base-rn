@@ -26,9 +26,9 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$NAME" ] && [ -n "$ID" ] || fail "$usage"
 
-name_rule='^[A-Za-z]([A-Za-z0-9 ]{0,28}[A-Za-z0-9])?$'
+name_rule='^[A-Za-z]([A-Za-z0-9 ]{0,38}[A-Za-z0-9])?$'
 [[ "$NAME" =~ $name_rule ]] ||
-  fail "--name must start with a letter and use only letters, digits and spaces (30 at most)."
+  fail "--name must start with a letter and use only letters, digits and spaces (40 at most)."
 [[ "$ID" =~ ^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$ ]] ||
   fail "--id must look like com.example.myapp (lowercase letters and digits, dot separated)."
 RESERVED=" abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for fun goto if implements import in instanceof int interface is long native new null object package private protected public return short static super switch this throw throws try typealias val var void volatile when while "
@@ -40,6 +40,9 @@ done
 TARGET="${NAME// /}"
 case "$(echo "$TARGET" | tr '[:upper:]' '[:lower:]')" in
   *syzygybase* | react | pods) fail "--name '$NAME' is reserved." ;;
+  syzygyfoundation | syzygycore | syzygyservices | syzygyui | syzygyai | \
+    syzygyfoundationrn | syzygycorern | syzygyservicesrn | syzygyuirn | syzygyairn)
+    fail "--name \"$NAME\" collides with a Syzygy package" ;;
 esac
 case ".$ID." in
   ".$OLD_ID".* | .com.aks.* | *.syzygy.* | *.syzygyhub.*) fail "--id '$ID' is reserved." ;;

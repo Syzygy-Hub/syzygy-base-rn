@@ -4,13 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [3.5.7] - 2026-12-28
+## [Unreleased]
+
+## [3.5.7] - 2026-12-29
 
 ### Changed (breaking)
 - The template is now a skeleton: it launches to a blank start screen with the app's name
 - Needs the Syzygy libraries at 3.5.7; the pins stay at 3.5.0 until 3.5.7 is published
 - `DI_KEYS.serverConfig` and `authService` are replaced by `apiBaseUrl` and `authProvider`
-- `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package
+- `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package, and names that are a Syzygy package's; the name may be 40 characters long
 
 ### Added
 - AI: `FakeLLMProvider` and in-memory memory
@@ -63,3 +65,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Inline CI workflow (rn.yml) replaced by Hub reusable workflow
 - Local shadow copies of NetworkClient, ApiError, SecureStorage, designSystem files
 - Hand-rolled service locator (AppModule.ts) replaced by Core DI Container
+
+[Unreleased]: https://github.com/Syzygy-Hub/syzygy-base-rn/compare/3.5.7...HEAD
+[3.5.7]: https://github.com/Syzygy-Hub/syzygy-base-rn/compare/3.5.0...3.5.7
+[3.5.0]: https://github.com/Syzygy-Hub/syzygy-base-rn/compare/3.0.0...3.5.0
+[3.0.0]: https://github.com/Syzygy-Hub/syzygy-base-rn/releases/tag/3.0.0

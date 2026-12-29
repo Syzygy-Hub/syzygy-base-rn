@@ -11,13 +11,23 @@ A React Native (TypeScript) app skeleton for iOS and Android on the Syzygy libra
 
 For a full app grown from this skeleton (sign-in, home, settings, AI chat), see [syzygy-example-rn](https://github.com/Syzygy-Hub/syzygy-example-rn).
 
+## About
+
+The skeleton keeps what every app needs and nothing that is a feature. `AppModule.ts` is the one place that chooses implementations, so you can swap a fake or in-memory piece for your own without touching screens.
+
+## Platforms
+
+| Platform | Min Version | Package Manager | Status |
+|---|---|---|---|
+| React Native (iOS, Android) | iOS 15.1+, Android 7.0+ (API 24) | npm | ✅ Supported |
+
 ## Requirements
 
 - iOS 15.1+, Android 7.0+ (API 24)
 - Node.js 22.11+
 - Xcode and Ruby with Bundler (iOS), Android Studio with JDK 17+ (Android)
 
-## Getting started
+## Installation
 
 ```sh
 git clone https://github.com/Syzygy-Hub/syzygy-base-rn.git
@@ -27,7 +37,7 @@ npm run ios       # installs packages, gems and pods, then runs
 npm run android
 ```
 
-`setup.sh` changes the display name and the bundle/application id, and renames the iOS project and Android package folders. The name may use letters, digits and spaces; the id uses lowercase letters and digits, and may not use a `syzygy` or `syzygyhub` package. It works once, on a fresh copy.
+`setup.sh` changes the display name and the bundle/application id, and renames the iOS project and Android package folders. The name may use letters, digits and spaces, 40 characters at most, and may not be the name of a Syzygy package; the id uses lowercase letters and digits, and may not use a `syzygy` or `syzygyhub` package. It works once, on a fresh copy.
 
 ### Before 3.5.7 is published
 
@@ -39,7 +49,9 @@ npm install --no-save ../packs/syzygy-{foundation,core,services,ui,ai}-rn-3.5.7.
 
 This is off unless you run it: nothing in the project changes. A later `npm install` goes back to the pins, and `npm run ios` or `npm run android` run `npm install`, so afterwards start with `npx react-native run-ios` or `run-android` (on iOS, run `pod install` in `ios` first).
 
-## Folder structure
+## Architecture
+
+### Folder structure
 
 | Path | Contents |
 |------|----------|
@@ -56,14 +68,16 @@ This is off unless you run it: nothing in the project changes. A later `npm inst
 
 The layers point one way: screens use features, features use what the composition root registers, and only `AppModule.ts` knows which implementation that is. Foundation holds the contracts; Core, Services, UI and AI implement them.
 
-## Start-up order
+### Start-up order
 
 1. `index.js` registers `App`.
 2. `App` calls `bootstrap()`, which registers everything, starts lifecycle tracking and restores a stored session.
-3. In the same pass, `App` installs the crash hook for uncaught JavaScript errors.
+3. In the same pass, `App` installs the crash hook: uncaught JavaScript errors reach the crash reporter. Native iOS and Android crashes are not caught; use your vendor's native SDK for those.
 4. A loading view shows until the restore ends, then the navigator shows the start screen.
 
-## What is registered, and why
+## Contents
+
+### What is registered, and why
 
 Resolve with `AppContainer.resolve<Type>(DI_KEYS.name)`. Instances are created on first use and shared.
 
@@ -85,7 +99,13 @@ Resolve with `AppContainer.resolve<Type>(DI_KEYS.name)`. Instances are created o
 | `llmProvider` | `FakeLLMProvider` | AI replies with no key or network |
 | `memoryManager` | `InMemoryMemoryManager` | AI memory, in memory only |
 
-## Core pieces
+### Libraries
+
+[Foundation](https://github.com/Syzygy-Hub/syzygy-foundation-rn), [Core](https://github.com/Syzygy-Hub/syzygy-core-rn), [Services](https://github.com/Syzygy-Hub/syzygy-services-rn), [UI](https://github.com/Syzygy-Hub/syzygy-ui-rn) and [AI](https://github.com/Syzygy-Hub/syzygy-ai-rn). See [CHANGELOG.md](CHANGELOG.md).
+
+## Usage
+
+### Core pieces
 
 Event bus: features talk without knowing each other.
 
@@ -192,15 +212,15 @@ export function openNote(id: string): boolean {
 }
 ```
 
-## Configuration
+### Configuration
 
-Set the URLs in [`src/config/environment.ts`](src/config/environment.ts): `development` is used by debug builds, `production` by release builds. Release builds accept only https. With no URL the app still launches, and auth never refreshes.
+Set the URLs in [`src/config/environment.ts`](src/config/environment.ts): `development` is used by debug builds, `production` by release builds. Release builds accept `https` only; debug builds also accept `http`. The access token is only ever attached over `https`, so `apiClient` sends none to an `http` address. With no URL the app still launches, and auth never refreshes.
 
 Once set, `authProvider` refreshes with `POST {base}/auth/refresh` (form `grant_type=refresh_token&refresh_token=…`), expecting `{"access_token", "refresh_token", "expires_in"}`. After your own sign-in request, hand the token to `authProvider.authenticate(token)`.
 
 The AI provider is chosen in one line of `AppModule.ts`. Do not put a provider API key in the app: see [syzygy-ai-rn](https://github.com/Syzygy-Hub/syzygy-ai-rn#api-keys).
 
-## Add your first feature
+### Add your first feature
 
 A list of notes, in five steps.
 
@@ -334,7 +354,7 @@ it('adds a note', async () => {
 });
 ```
 
-## Release
+### Release builds
 
 - **Android:** R8 is on; keep rules are in `android/app/proguard-rules.pro`. The release build is unsigned until you set `UPLOAD_STORE_FILE`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` and `UPLOAD_KEY_PASSWORD` in `~/.gradle/gradle.properties`. Never commit a key or password.
 - **iOS:** select your development team in Xcode (none is set).
@@ -342,7 +362,7 @@ it('adds a note', async () => {
 - **Crashes:** implement `CrashReporter` and register it instead of `NoopCrashReporter`.
 - Release builds write no logs.
 
-## Checks
+### Checks
 
 ```sh
 npm run typecheck
@@ -350,10 +370,23 @@ npm run lint
 npm test
 ```
 
-## Libraries
+## Contributing
 
-[Foundation](https://github.com/Syzygy-Hub/syzygy-foundation-rn), [Core](https://github.com/Syzygy-Hub/syzygy-core-rn), [Services](https://github.com/Syzygy-Hub/syzygy-services-rn), [UI](https://github.com/Syzygy-Hub/syzygy-ui-rn) and [AI](https://github.com/Syzygy-Hub/syzygy-ai-rn). See [CHANGELOG.md](CHANGELOG.md).
+Contributions are welcome. Please follow the [Syzygy engineering standards](https://github.com/Syzygy-Hub/.github/tree/main/engineering/standards) when submitting pull requests.
+
+## Releases
+
+Releases follow a tag-based flow:
+
+1. Create branch `release/X.X.X`
+2. Bump version in manifest and `syzygy.yml`
+3. Update `CHANGELOG.md`
+4. Open PR → `main`, get approval and merge
+5. Push the version tag: `git tag X.X.X && git push origin X.X.X`
+6. CI validates the tag and creates the GitHub Release automatically. Registry publishing depends on the platform; see the release standard.
+
+See the [Syzygy Release Standard](https://github.com/Syzygy-Hub/.github/blob/main/engineering/standards/release-standard.md) for full details.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 [Ayush Kumar Sethi](https://github.com/aks5686).
+MIT, [Ayush Kumar Sethi](https://github.com/aks5686). See [LICENSE](LICENSE).
