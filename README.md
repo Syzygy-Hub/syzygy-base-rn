@@ -214,7 +214,7 @@ export function openNote(id: string): boolean {
 
 ### Configuration
 
-Set the URLs in [`src/config/environment.ts`](src/config/environment.ts): `development` is used by debug builds, `production` by release builds. Release builds accept `https` only; debug builds also accept `http`. The access token is only ever attached over `https`, so `apiClient` sends none to an `http` address. With no URL the app still launches, and auth never refreshes.
+Set the URLs in [`src/config/environment.ts`](src/config/environment.ts): `development` is used by debug builds, `production` by release builds. Release builds accept `https` only; debug builds also accept `http` to `localhost` and `127.0.0.1` (from an Android emulator, run `adb reverse tcp:8080 tcp:8080` first). The access token is only ever attached over `https`, so `apiClient` sends none to an `http` address. With no URL the app still launches, and auth never refreshes.
 
 Once set to an https address, `authProvider` refreshes with `POST {base}/auth/refresh` (form `grant_type=refresh_token&refresh_token=…`), expecting `{"access_token", "refresh_token", "expires_in"}`. After your own sign-in request, hand the token to `authProvider.authenticate(token)`.
 
