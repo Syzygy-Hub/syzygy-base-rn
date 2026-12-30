@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - Android builds use NDK 28.2.13676358
+- Tokens are refreshed over https only; a debug build with an `http` server address no longer refreshes
 
 ### Added
 - AI: `FakeLLMProvider` and in-memory memory

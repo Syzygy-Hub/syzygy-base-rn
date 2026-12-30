@@ -1,5 +1,5 @@
 import { FakeLLMProvider } from 'syzygy-ai-rn';
-import type { FetchFunction } from 'syzygy-services-rn';
+import type { FetchFunction, JWTAuthProvider } from 'syzygy-services-rn';
 
 import { resolveBaseUrl } from '../config/server';
 import { AppContainer, bootstrap, DI_KEYS, registerDependencies } from '../di/AppModule';
@@ -33,4 +33,24 @@ it.each([
   ['', true, ''],
 ])('resolves the base URL %p (debug %s)', (url, isDebug, expected) => {
   expect(resolveBaseUrl(url, isDebug)).toBe(expected);
+});
+
+it.each([
+  ['http://localhost:8080', 0],
+  ['https://api.example.com', 1],
+])('refreshes the token over https only (%s)', async (development, requests) => {
+  const fetch = jest.fn(async () => {
+    throw new TypeError('Network request failed');
+  });
+  registerDependencies({
+    isDebug: true,
+    apiBaseUrls: { development, production: '' },
+    fetch: fetch as unknown as FetchFunction,
+  });
+  const provider = AppContainer.resolve<JWTAuthProvider>(DI_KEYS.authProvider);
+  provider.authenticate({ accessToken: 'access', refreshToken: 'refresh' });
+
+  await expect(provider.refresh()).rejects.toThrow();
+
+  expect(fetch).toHaveBeenCalledTimes(requests);
 });
