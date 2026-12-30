@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package, and names that are a Syzygy package's; the name may be 40 characters long
 
 ### Changed
+- Minimum iOS 17, Android API 29 and Node.js 22.13.
 - Android builds use NDK 28.2.13676358
 - Tokens are refreshed over https only; a debug build with an `http` server address no longer refreshes
 - Debug builds accept an `http` server address only for `localhost` and `127.0.0.1`

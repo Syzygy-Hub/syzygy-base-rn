@@ -19,12 +19,12 @@ The skeleton keeps what every app needs and nothing that is a feature. `AppModul
 
 | Platform | Min Version | Package Manager | Status |
 |---|---|---|---|
-| React Native (iOS, Android) | iOS 15.1+, Android 7.0+ (API 24) | npm | ✅ Supported |
+| React Native (iOS, Android) | iOS 17+, Android 10+ (API 29) | npm | ✅ Supported |
 
 ## Requirements
 
-- iOS 15.1+, Android 7.0+ (API 24)
-- Node.js 22.11+
+- iOS 17+, Android 10+ (API 29)
+- Node.js 22.13+
 - Xcode and Ruby with Bundler (iOS), Android Studio with JDK 17+ (Android)
 
 ## Installation
