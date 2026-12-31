@@ -13,14 +13,17 @@ jobs:
     uses: Syzygy-Hub/.github/.github/workflows/rn-ci.yml@main
     with:
       node_version: '22'
-      eslint_config: '.eslintrc.json'
+      eslint_config: 'eslint.config.mjs'
       coverage: false
+      native_smoke_android: true
+      native_smoke_ios: true
+      native_ios_scheme: SyzygyBase
 
   setup-script:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Rename a copy of the template
         run: |
