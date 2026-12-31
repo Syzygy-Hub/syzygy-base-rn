@@ -6,11 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-## [3.5.7] - 2026-12-29
+## [3.5.7] - 2027-01-01
 
 ### Changed (breaking)
 - The template is now a skeleton: it launches to a blank start screen with the app's name
-- Needs the Syzygy libraries at 3.5.7; the pins stay at 3.5.0 until 3.5.7 is published
+- Libraries are at exactly 3.5.7
 - `DI_KEYS.serverConfig` and `authService` are replaced by `apiBaseUrl` and `authProvider`
 - `setup.sh` refuses `--id` values that use a `syzygy` or `syzygyhub` package, and names that are a Syzygy package's; the name may be 40 characters long
 

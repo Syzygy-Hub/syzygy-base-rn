@@ -39,16 +39,6 @@ npm run android
 
 `setup.sh` changes the display name and the bundle/application id, and renames the iOS project and Android package folders. The name may use letters, digits and spaces, 40 characters at most, and may not be the name of a Syzygy package; the id uses lowercase letters and digits, and may not use a `syzygy` or `syzygyhub` package. It works once, on a fresh copy.
 
-### Before 3.5.7 is published
-
-`package.json` pins the libraries at 3.5.0, and this code needs 3.5.7. To build with local 3.5.7 copies, run `npm pack` in each of the five library repos, then install all the archives in one command:
-
-```sh
-npm install --no-save ../packs/syzygy-{foundation,core,services,ui,ai}-rn-3.5.7.tgz
-```
-
-This is off unless you run it: nothing in the project changes. A later `npm install` goes back to the pins, and `npm run ios` or `npm run android` run `npm install`, so afterwards start with `npx react-native run-ios` or `run-android` (on iOS, run `pod install` in `ios` first).
-
 ## Architecture
 
 ### Folder structure
